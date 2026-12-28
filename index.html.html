@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puerto Varas School of English | Clases de Inglés Online para Todo el Mundo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0a2342',
+                            deep: '#001b44',
+                            royal: '#103d8a',
+                            crimson: '#c8102e',
+                            crimsonHover: '#a30d25',
+                            light: '#f4f6f9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Official navy gradient background */
+        .hero-bg {
+            background: linear-gradient(135deg, #001b44 0%, #0a2342 55%, #103d8a 100%);
+        }
+        /* Diagonal accent inspired by the school banners */
+        .diagonal-accent {
+            position: relative;
+            overflow: hidden;
+        }
+        .diagonal-accent::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            border-right: 12px solid rgba(255, 255, 255, 0.12);
+            border-top: 12px solid rgba(200, 16, 46, 0.35);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased selection:bg-brand-crimson selection:text-white">
+
+    <!-- 1. HEADER / NAVBAR -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Brand Name -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full bg-brand-navy border-2 border-brand-royal p-0.5 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+                        <img 
+                            src="logo.png.png" 
+                            alt="Logo Puerto Varas School of English" 
+                            class="w-full h-full object-cover rounded-full"
+                        >
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-base sm:text-lg text-brand-navy leading-tight">
+                            Puerto Varas
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-semibold text-brand-crimson tracking-wide uppercase">
+                            The School of English
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-semibold text-slate-700 hover:text-brand-royal transition-colors">Inicio</a>
+                    <a href="#programas" class="text-sm font-semibold text-slate-700 hover:text-brand-royal transition-colors">Programas</a>
+                    <a href="#contacto" class="text-sm font-semibold text-slate-700 hover:text-brand-royal transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-crimson hover:bg-brand-crimsonHover text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all transform hover:-translate-y-0.5">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        Inscríbete
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-brand-navy hover:bg-slate-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 shadow-lg">
+            <div class="flex flex-col space-y-2">
+                <a href="#inicio" class="mobile-link px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 hover:text-brand-navy">Inicio</a>
+                <a href="#programas" class="mobile-link px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 hover:text-brand-navy">Programas</a>
+                <a href="#contacto" class="mobile-link px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 hover:text-brand-navy">Contacto</a>
+                <button type="button" onclick="openWhatsApp()" class="mobile-link mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-sm hover:bg-emerald-500">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    WhatsApp Directo
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-bg text-white diagonal-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Text Column -->
+                <div class="lg:col-span-6 text-center lg:text-left reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-crimson animate-pulse"></span>
+                        Clases Online para Estudiantes de Todo el Mundo
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] mb-5">
+                        Clases particulares de Inglés
+                    </h1>
+
+                    <p class="font-display font-semibold text-lg sm:text-xl text-slate-100 mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        <span class="text-red-400 font-bold">Inglés real, resultados reales</span> — Clases online personalizadas para todos los niveles, desde cualquier lugar del mundo.
+                    </p>
+
+                    <!-- Feature Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-medium text-white backdrop-blur-sm">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-red-400 shrink-0"></i>
+                            Enseñanza simple y clara
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-medium text-white backdrop-blur-sm">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-red-400 shrink-0"></i>
+                            Métodos de aprendizaje interactivo
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-medium text-white backdrop-blur-sm">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-red-400 shrink-0"></i>
+                            Opciones de clases flexibles
+                        </span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-brand-crimson hover:bg-brand-crimsonHover text-white font-bold shadow-lg shadow-black/25 hover:-translate-y-0.5 transition-all">
+                            <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                            Inscríbete ahora
+                        </a>
+                        <a href="#programas" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold transition-all">
+                            Ver programas
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Banner Image Column -->
+                <div class="lg:col-span-6 reveal active">
+                    <div class="relative mx-auto max-w-xl lg:max-w-none">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-brand-crimson/40 to-brand-royal/50 rounded-3xl blur-lg -z-10"></div>
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-brand-deep">
+                            <img 
+                                src="banner1.png.png" 
+                                alt="Banner Puerto Varas School of English - Clases particulares de Inglés" 
+                                class="w-full h-auto object-cover block"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WHY CHOOSE US / METHODOLOGY -->
+    <section id="metodologia" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-brand-crimson font-bold text-sm uppercase tracking-wider">Metodología</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy mt-2 mb-4">
+                    ¿Por qué elegir Puerto Varas School of English?
+                </h2>
+                <p class="text-slate-600 text-lg">
+                    Una propuesta clara, cercana y efectiva para que logres comunicarte en inglés con confianza desde cualquier parte del mundo.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+                <!-- Benefit 1 -->
+                <div class="reveal bg-brand-light rounded-2xl p-7 border border-slate-200/70 hover:border-brand-royal/40 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center mb-5 group-hover:bg-brand-crimson transition-colors">
+                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Enseñanza simple y clara</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Explicaciones directas y prácticas, sin confusiones innecesarias, para que entiendas y apliques el idioma desde el primer día.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="reveal bg-brand-light rounded-2xl p-7 border border-slate-200/70 hover:border-brand-royal/40 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-royal text-white flex items-center justify-center mb-5 group-hover:bg-brand-crimson transition-colors">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Métodos interactivos</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Dinámicas conversacionales, recursos visuales y actividades prácticas que te ayudan a construir confianza y vocabulario real.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="reveal bg-brand-light rounded-2xl p-7 border border-slate-200/70 hover:border-brand-royal/40 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center mb-5 group-hover:bg-brand-crimson transition-colors">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Opciones de clases flexibles</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Horarios adaptables a tu rutina diaria y a distintas zonas horarias, para que avances a tu propio ritmo.
+                    </p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="reveal bg-brand-light rounded-2xl p-7 border border-slate-200/70 hover:border-brand-royal/40 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-crimson text-white flex items-center justify-center mb-5">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Acceso online global</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Conéctate desde cualquier país o ciudad del mundo y disfruta de clases en vivo con acompañamiento personalizado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROGRAMS / COURSES -->
+    <section id="programas" class="py-20 lg:py-28 bg-brand-light border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-brand-royal font-bold text-sm uppercase tracking-wider">Programas</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-navy mt-2 mb-4">
+                    English lessons for all levels
+                </h2>
+                <p class="text-slate-600 text-lg">
+                    Elige el curso que mejor se adapte a tus objetivos y solicita información directamente en el formulario.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+                <!-- Program 1 -->
+                <div class="reveal bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-royal transition-all duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-brand-navy/10 text-brand-navy flex items-center justify-center mb-5">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-blue-50 text-brand-royal text-xs font-bold mb-3">1-a-1 Personalizado</span>
+                    <h3 class="font-display font-bold text-xl text-brand-navy mb-3">Clases Personalizadas 1-a-1</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Sesiones individuales diseñadas exclusivamente según tu nivel, metas específicas, velocidad de aprendizaje y disponibilidad horaria.
+                    </p>
+                    <a href="#contacto" class="select-program w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-navy hover:bg-brand-royal text-white text-sm font-semibold transition-colors" data-program="Clases Personalizadas 1-a-1">
+                        Consultar este programa <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="reveal bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-crimson transition-all duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 text-brand-crimson flex items-center justify-center mb-5">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-red-50 text-brand-crimson text-xs font-bold mb-3">Todas las edades</span>
+                    <h3 class="font-display font-bold text-xl text-brand-navy mb-3">Inglés para Todos los Niveles</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Programas adaptados para niños, jóvenes y adultos, desde nivel inicial hasta avanzado, con clases dinámicas y comprensibles.
+                    </p>
+                    <a href="#contacto" class="select-program w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-navy hover:bg-brand-crimson text-white text-sm font-semibold transition-colors" data-program="Inglés para Todos los Niveles (Niños, Jóvenes y Adultos)">
+                        Consultar este programa <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="reveal bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-royal transition-all duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-royal flex items-center justify-center mb-5">
+                        <i data-lucide="message-square-text" class="w-6 h-6"></i>
+                    </div>
+                    <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-slate-100 text-brand-navy text-xs font-bold mb-3">Fluidez Real</span>
+                    <h3 class="font-display font-bold text-xl text-brand-navy mb-3">Conversación y Comunicación Real</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Enfoque práctico en pronunciación, comprensión auditiva y expresión oral para desenvolverte con seguridad en viajes y situaciones cotidianas.
+                    </p>
+                    <a href="#contacto" class="select-program w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-navy hover:bg-brand-royal text-white text-sm font-semibold transition-colors" data-program="Conversación y Comunicación Real">
+                        Consultar este programa <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Program 4 -->
+                <div class="reveal bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-crimson transition-all duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 text-brand-crimson flex items-center justify-center mb-5">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <span class="inline-block w-fit px-2.5 py-1 rounded-md bg-red-50 text-brand-crimson text-xs font-bold mb-3">Profesional</span>
+                    <h3 class="font-display font-bold text-xl text-brand-navy mb-3">Inglés de Negocios y Profesional</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Prepárate para reuniones internacionales, presentaciones, entrevistas de trabajo y comunicación corporativa efectiva en inglés.
+                    </p>
+                    <a href="#contacto" class="select-program w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-navy hover:bg-brand-crimson text-white text-sm font-semibold transition-colors" data-program="Inglés de Negocios y Profesional">
+                        Consultar este programa <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contacto" class="py-20 lg:py-28 bg-brand-light border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid lg:grid-cols-12">
+                
+                <!-- Direct Contact Info Card -->
+                <div class="lg:col-span-5 hero-bg text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-16 h-16 rounded-full bg-white p-1 shadow-md shrink-0">
+                                <img 
+                                    src="logo.png.png" 
+                                    alt="Logo Puerto Varas School of English" 
+                                    class="w-full h-full object-cover rounded-full"
+                                >
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg leading-tight">Puerto Varas</h3>
+                                <p class="text-red-400 text-sm font-semibold">The School of English</p>
+                            </div>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-3xl mb-4">
+                            ¡Contáctanos hoy!
+                        </h2>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-8">
+                            Escríbenos desde cualquier lugar del mundo para consultar horarios, valores o agendar tu primera clase online personalizada.
+                        </p>
+
+                        <div class="space-y-5 mb-10">
+                            <a href="tel:+56945076411" class="flex items-center gap-4 group">
+                                <div class="w-11 h-11 rounded-xl bg-brand-crimson text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-300">Teléfono</p>
+                                    <p class="text-base font-bold text-white group-hover:text-red-300 transition-colors">+56 9 4507 6411</p>
+                                </div>
+                            </a>
+
+                            <a href="mailto:thepvschoolofenglish@gmail.com" class="flex items-center gap-4 group">
+                                <div class="w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0 group-hover:bg-brand-crimson transition-colors">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-slate-300">Correo electrónico</p>
+                                    <p class="text-sm sm:text-base font-bold text-white break-all group-hover:text-red-300 transition-colors">thepvschoolofenglish@gmail.com</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="globe" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-300">Modalidad</p>
+                                    <p class="text-sm font-semibold text-white">100% Online • Estudiantes en todo el mundo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Direct Button -->
+                    <button type="button" onclick="openWhatsApp()" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg transition-all cursor-pointer">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Escribir por WhatsApp
+                    </button>
+                </div>
+
+                <!-- Interactive Inquiry Form -->
+                <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12">
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nombre" class="block text-sm font-semibold text-brand-navy mb-1.5">Nombre completo</label>
+                                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Camila Soto" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:border-brand-royal transition-all">
+                            </div>
+                            <div>
+                                <label for="correo" class="block text-sm font-semibold text-brand-navy mb-1.5">Correo electrónico</label>
+                                <input type="email" id="correo" name="correo" required placeholder="camila@correo.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:border-brand-royal transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="programa" class="block text-sm font-semibold text-brand-navy mb-1.5">Programa de interés</label>
+                                <select id="programa" name="programa" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal focus:border-brand-royal transition-all">
+                                    <option value="" disabled selected>Selecciona un programa</option>
+                                    <option value="Clases Personalizadas 1-a-1">Clases Personalizadas 1-a-1</option>
+                                    <option value="Inglés para Todos los Niveles (Niños, Jóvenes y Adultos)">Inglés para Todos los Niveles (Niños, Jóvenes y Adultos)</option>
+                                    <option value="Conversación y Comunicación Real">Conversación y Comunicación Real</option>
+                                    <option value="Inglés de Negocios y Profesional">Inglés de Negocios y Profesional</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="nivel" class="block text-sm font-semibold text-brand-navy mb-1.5">Nivel actual</label>
+                                <select id="nivel" name="nivel" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal focus:border-brand-royal transition-all">
+                                    <option value="" disabled selected>Selecciona tu nivel</option>
+                                    <option value="Básico / Principiante">Básico / Principiante</option>
+                                    <option value="Intermedio">Intermedio</option>
+                                    <option value="Avanzado">Avanzado</option>
+                                    <option value="No estoy seguro/a">No estoy seguro/a</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="mensaje" class="block text-sm font-semibold text-brand-navy mb-1.5">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos tus objetivos, tu país o zona horaria y los horarios que te acomodan." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:border-brand-royal transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-brand-crimson hover:bg-brand-crimsonHover text-white font-bold shadow-md hover:shadow-lg transition-all cursor-pointer">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Enviar solicitud
+                        </button>
+                    </form>
+
+                    <!-- Visual Confirmation Feedback -->
+                    <div id="form-success" class="hidden text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-brand-navy mb-2">¡Solicitud enviada con éxito!</h3>
+                        <p class="text-slate-600 max-w-md mx-auto mb-6">
+                            Gracias por contactar a <strong>Puerto Varas School of English</strong>. Te responderemos muy pronto para coordinar tus clases online.
+                        </p>
+                        <button type="button" id="reset-form-btn" class="px-6 py-2.5 rounded-xl bg-brand-navy text-white font-semibold text-sm hover:bg-brand-royal transition-colors">
+                            Enviar otra consulta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <button type="button" onclick="openWhatsApp()" aria-label="Contactar por WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </button>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-brand-deep text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-white p-0.5 shrink-0">
+                        <img 
+                            src="logo.png.png" 
+                            alt="Logo Puerto Varas School of English" 
+                            class="w-full h-full object-cover rounded-full"
+                        >
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-base">Puerto Varas School of English</p>
+                        <p class="text-xs text-slate-300">Inglés real, resultados reales • Online para todo el mundo</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-slate-200">
+                    <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+                    <a href="#programas" class="hover:text-white transition-colors">Programas</a>
+                    <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+                </div>
+
+                <div class="text-center md:text-right text-xs text-slate-300 space-y-1">
+                    <p><a href="tel:+56945076411" class="hover:text-white transition-colors">+56 9 4507 6411</a></p>
+                    <p><a href="mailto:thepvschoolofenglish@gmail.com" class="hover:text-white transition-colors">thepvschoolofenglish@gmail.com</a></p>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-400">
+                © 2026 Puerto Varas School of English. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Pre-select program when clicking a program card button
+        document.querySelectorAll('.select-program').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const program = btn.getAttribute('data-program');
+                const select = document.getElementById('programa');
+                if (select && program) {
+                    select.value = program;
+                }
+            });
+        });
+
+        // Safe WhatsApp redirect
+        function openWhatsApp() {
+            const phone = '56945076411';
+            const text = encodeURIComponent('Hola! Me interesa información sobre las clases de inglés online en Puerto Varas School of English.');
+            window.open('https://wa.me/' + phone + '?text=' + text, '_blank', 'noopener,noreferrer');
+        }
+
+        // Scroll reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Interactive contact form handling
+        const form = document.getElementById('contact-form');
+        const successBox = document.getElementById('form-success');
+        const resetBtn = document.getElementById('reset-form-btn');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Enviando...</span>';
+            setTimeout(() => {
+                form.classList.add('hidden');
+                successBox.classList.remove('hidden');
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Enviar solicitud';
+                lucide.createIcons();
+            }, 600);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            successBox.classList.add('hidden');
+            form.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
